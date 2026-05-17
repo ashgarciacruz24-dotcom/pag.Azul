@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Curso de uñas acrílicas desde cero. Clases toda la semana con almuerzo, material incluido y certificado. Cupos limitados. Avalado por LEGACINE NAILS.">
+    <title>Academia Azul | Curso de Uñas Acrílicas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            line-height: 1.6;
+        }
+
+        /* Colores principales */
+        :root {
+            --azul-academico: #1A3A6B;
+            --azul-medio: #2B5B8C;
+            --azul-profundo: #0F2B4D;
+            --verde-menta: #D8F3E8;
+            --verde-menta-oscuro: #6BBF9E;
+            --rojo-urgencia: #D94A4A;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F7FA;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        h1 {
+            color: var(--azul-academico);
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            color: var(--azul-academico);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        h3 {
+            color: var(--azul-medio);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-bg-light {
+            background-color: var(--verde-menta);
+        }
+
+        .section-bg-white {
+            background-color: var(--blanco);
+        }
+
+        /* Botones */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--azul-profundo);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26,58,107,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--verde-menta-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26,58,107,0.3);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--azul-profundo);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            text-align: center;
+            border: 2px solid var(--azul-profundo);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--azul-profundo);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--verde-menta) 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .mini-benefits {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .mini-benefit {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .mini-benefit span {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Grid de beneficios */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 5px solid var(--verde-menta-oscuro);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--verde-menta);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: var(--verde-menta-oscuro);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Testimonios */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid var(--verde-menta);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial h4 {
+            color: var(--azul-academico);
+            font-weight: 700;
+        }
+
+        /* Oferta */
+        .offer-box {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid var(--verde-menta-oscuro);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .price-big {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--azul-academico);
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .guarantee {
+            background: var(--verde-menta);
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        /* FAQ Acordeón */
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--verde-menta);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: white;
+            padding: 18px 24px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: var(--verde-menta);
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--gris-claro);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 18px 24px;
+            max-height: 300px;
+        }
+
+        /* CTA final */
+        .cta-final {
+            text-align: center;
+            background: var(--azul-academico);
+            color: white;
+            border-radius: 0;
+        }
+
+        .cta-final h2 {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--azul-profundo);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 40px 0;
+            }
+            .btn-primary {
+                padding: 14px 24px;
+                font-size: 1rem;
+                width: 100%;
+            }
+            .offer-box {
+                padding: 25px;
+            }
+        }
+
+        .counter {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--rojo-urgencia);
+        }
+
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .social-proof div {
+            text-align: center;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <h1>✨ Logra la perfección en uñas acrílicas aunque seas principiante</h1>
+                <p style="font-size: 1.2rem; color: var(--azul-medio); margin-bottom: 20px;">
+                    Clases toda la semana con almuerzo, refrigerio, material incluido y certificado. Cupos limitados por excelencia. Avalado por LEGACINE NAILS.
+                </p>
+                <a href="#inscripcion" class="btn-primary">📌 RESERVAR MI CUPO AHORA – SOLO 15 POR CLASE</a>
+                <div class="mini-benefits">
+                    <div class="mini-benefit"><span>🍽️</span> Almuerzo incluido</div>
+                    <div class="mini-benefit"><span>🎨</span> Material práctico</div>
+                    <div class="mini-benefit"><span>📜</span> Certificado</div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- 🔽 REEMPLAZA con tu imagen principal -->
+                <img src="chicaAzul.PNG" alt="Clase de uñas acrílicas Academia Azul">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="section-bg-light">
+    <div class="container">
+        <h2 style="text-align: center;">¿Te pasa que tus uñas acrílicas se levantan, se rompen o no quedan simétricas?</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto; font-size: 1.1rem;">
+            Sabemos que duele invertir tiempo y dinero en materiales y sentir que el resultado no es profesional.<br>
+            Que quieras perfección pero nadie te corrija los errores en vivo.
+        </p>
+    </div>
+</section>
+
+<!-- SOLUCIÓN + BENEFICIOS -->
+<section>
+    <div class="container">
+        <h2>🎯 El método paso a paso para uñas acrílicas impecables</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>📅 Clases toda la semana</h3>
+                <p>Tú decides cuándo aprender, sin estrés. Flexibilidad total para tu ritmo de vida.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🍽️ Almuerzo + refrigerio</h3>
+                <p>Llegas directo del trabajo/estudio, sin preocuparte por comer. Todo incluido.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🎨 Material incluido</h3>
+                <p>Ahorras más de $150 en insumos desde el día 1. Solo traes tus ganas.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>👩‍🏫 Cupos limitados (15)</h3>
+                <p>La profe te corrige a TI, no a 30 alumnas. Excelencia garantizada.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🏆 Aval LEGACINE NAILS</h3>
+                <p>Usas productos profesionales desde tu primera clase.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🌡️ Aula climatizada</h3>
+                <p>Te concentras en aprender, no en el frío o calor. Temperatura perfecta.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section class="section-bg-light">
+    <div class="container">
+        <h2>📦 ¿Qué incluye tu curso?</h2>
+        <ul class="checklist" style="max-width: 600px; margin: 0 auto;">
+            <li>Material completo para prácticas</li>
+            <li>Almuerzo + refrigerio por cada clase</li>
+            <li>Certificado de participación</li>
+            <li>Aula con temperatura regulada</li>
+            <li>Clases con profesionales activas en el rubro</li>
+            <li>Acceso a comunidad privada de alumnas</li>
+            <li>Silla y maniquí por alumna (sin compartir)</li>
+        </ul>
+    </div>
+</section>
+
+<!-- PROFESIONALES + ALIANZA -->
+<section>
+    <div class="container">
+        <h2>💅 Enseñan quienes viven de esto todos los días</h2>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p>Nuestras profesionales tienen años de experiencia en salones, pasarelas y formación. No son teóricas. Saben lo que falla, lo que duele y lo que vende.</p>
+            <div style="background: var(--verde-menta); padding: 20px; border-radius: 20px; margin-top: 30px;">
+                <strong>🏆 Distribuidor principal de LEGACINE NAILS</strong><br>
+                Marcas profesionales que usan las mejores técnicas del país.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRUEBA SOCIAL -->
+<section class="section-bg-light">
+    <div class="container">
+        <h2>🔥 Antes y después de alumnas que empezaron desde cero</h2>
+        <div class="social-proof">
+            <div>
+                <!-- 🔽 REEMPLAZA con tus imágenes antes/después -->
+                <img src="Antesdespues.PNG" style="border-radius: 16px;" alt="Antes del curso">
+                <p><strong>Antes</strong></p>
+            </div>
+            <div>
+                <img src="uñas.PNG" style="border-radius: 16px;" alt="Después del curso">
+                <p><strong>Después</strong></p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 30px;">
+            <span class="counter">+237</span> alumnas ya aprendieron con nosotros
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section>
+    <div class="container">
+        <h2>📣 Ellas ya lograron la perfección</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p>“Pasé de que se me levantara la uña al día siguiente, a que mis clientes me recomienden por WhatsApp. El aula climatizada y el almuerzo incluido me hicieron quedarme.”</p>
+                <h4>— Valentina, 23 años</h4>
+                <small>Ahora cobra $350 por set</small>
+            </div>
+            <div class="testimonial">
+                <p>“Las profesionales te corrigen cada error. Y el certificado con el respaldo de LEGACINE NAILS me abrió puertas en salones.”</p>
+                <h4>— Camila, 29 años</h4>
+            </div>
+            <div class="testimonial">
+                <p>“Los cupos limitados valen cada peso. En mi clase anterior éramos 20 y la profe no alcanzaba. Aquí fue otra historia.”</p>
+                <h4>— Daniela, 31 años</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFERTA + GARANTÍA -->
+<section class="section-bg-light" id="inscripcion">
+    <div class="container">
+        <div class="offer-box">
+            <h2>💰 Inversión menor a lo que ganarás en tu primer cliente</h2>
+            <p><span class="original-price">Valor total: $720</span></p>
+            <p class="price-big">$297</p>
+            <p>✅ 3 cuotas sin interés | Transferencia / Tarjeta / Efectivo</p>
+            <a href="https://wa.me/tunumero?text=Quiero%20inscribirme%20al%20curso%20de%20u%C3%B1as%20acr%C3%ADlicas" class="btn-primary" style="margin-top: 20px;">✅ INSCRIBIRME AHORA – AHORRO $423</a>
+            <div class="guarantee">
+                🔒 <strong>Garantía "Perfección o Repites"</strong><br>
+                Si terminas el curso y no lograste hacer uñas acrílicas que te dejen orgullosa, repites gratis el siguiente fin de semana. Sin letra chica.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ ACORDEÓN -->
+<section>
+    <div class="container">
+        <h2>❓ Preguntas frecuentes</h2>
+        <div class="faq-item">
+            <div class="faq-question">¿Necesito experiencia previa? <span>+</span></div>
+            <div class="faq-answer">No. El curso está diseñado para principiantes. Empiezas desde cero, con material incluido.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Qué material debo llevar? <span>+</span></div>
+            <div class="faq-answer">Nada. Nosotros te damos todo el material práctico. Solo traes tus ganas de aprender.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Los cupos realmente son limitados? <span>+</span></div>
+            <div class="faq-answer">Sí. Máximo 15 alumnas por clase para garantizar enseñanza personalizada. Una vez llenos, cerramos inscripciones.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿El certificado tiene valor profesional? <span>+</span></div>
+            <div class="faq-answer">Sí, avalado por la Academia de Belleza Azul y LEGACINE NAILS.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">¿Puedo pagar en cuotas? <span>+</span></div>
+            <div class="faq-answer">Sí, hasta 3 cuotas sin interés con tarjeta. También aceptamos transferencia y efectivo.</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+    <div class="container">
+        <h2>⏳ Los cupos se agotan en cada convocatoria</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 20px;">La clase del próximo fin de semana ya tiene 9 de 15 lugares ocupados.</p>
+        <a href="https://wa.me/tunumero?text=Quiero%20reservar%20mi%20cupo%20en%20Academia%20Azul" class="btn-primary" style="background-color: var(--rojo-urgencia); box-shadow: none;">🔥 OCUPAR MI LUGAR – SIN RIESGO (GARANTÍA INCLUÍDA)</a>
+        <p style="margin-top: 20px; font-size: 0.9rem;">🔒 Cancelación gratis hasta 48 horas antes. Sin preguntas.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>© 2026 Academia de Belleza Azul. Todos los derechos reservados.</p>
+        <p>📧 contacto@academiaazul.com | 📞 +56 9 1234 5678</p>
+    </div>
+</footer>
+
+<script>
+    // Acordeón FAQ
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            faqItem.classList.toggle('active');
+            const span = question.querySelector('span');
+            if (faqItem.classList.contains('active')) {
+                span.textContent = '-';
+            } else {
+                span.textContent = '+';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
